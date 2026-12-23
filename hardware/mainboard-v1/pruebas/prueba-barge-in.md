@@ -8,6 +8,8 @@ Estado: **guía y firmware listos; nada se ha probado en una placa real.** El fi
 
 ## Material
 
+Dónde comprarlo, con precios: `lista-compras.md`.
+
 | Cantidad | Pieza | Nota |
 |---|---|---|
 | 1 | ESP32-S3-DevKitC-1 **con PSRAM** (N8R8 o N16R8) | Las versiones sin "R" no tienen PSRAM. El AFE en modo FD con un micrófono usa unos 936 KB de PSRAM y 48 % de un núcleo [D5] |

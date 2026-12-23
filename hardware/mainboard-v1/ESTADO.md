@@ -10,6 +10,13 @@
 | 4. Esquemático | Aprobada |
 | 5. Verificación | Terminada. Ver `revision.md`. **La placa no es apta para fabricar** |
 | Prueba de barge-in | Guía y firmware listos. **Sin probar en una placa real** |
+| Criterios de layout | Escritos en `criterios-layout.md`. **Layout sin empezar**: espera la prueba de barge-in |
+
+## Esquemático actual
+
+- 96 componentes, 309 pines y 65 redes. ERC: 0 errores y 1 advertencia explicada en `revision.md`.
+- Último cambio: R28 a R33, de 33 Ω, en serie entre U7 y los conectores de servo J7 a J12.
+- Placa v1: 90 × 65 mm como máximo, antena incluida. Con pantalla y sin cámara. El cuerpo aún no está definido; la idea es un asistente de escritorio con forma de gato.
 
 ## Herramientas
 
@@ -34,6 +41,7 @@ Conseguir las piezas, armar la protoboard y correr las 8 pruebas de `prueba-barg
 3. Comprobar con `claude mcp list` que `kicad` esté conectado.
 4. Exportar el netlist y compararlo: `kicad-cli sch export netlist --format kicadxml -o net.xml mainboard-v1.kicad_sch` y `python3 comparar_netlist.py net.xml`. Debe dar 0 diferencias.
 5. Leer `revision.md`: NO VERIFICADO, riesgos y lista para el ingeniero revisor.
+6. Antes del layout, leer `criterios-layout.md`: reglas, fuentes y las 5 etapas con visto bueno.
 
 ## Reglas vigentes
 
@@ -49,6 +57,7 @@ Conseguir las piezas, armar la protoboard y correr las 8 pruebas de `prueba-barg
 - `mainboard-v1.kicad_prl` es un archivo local de KiCad: no incluirlo en un commit.
 - Comparar el footprint de la bornera J1 con el plano del KF301.
 - Elegir los servos, medir su corriente de bloqueo y confirmar el orden de pines.
+- Medir la señal de los servos con el cable real, para confirmar los 33 Ω de R28 a R33.
 - Medir la corriente de arranque con solo USB conectado.
 - Conseguir modelos 3D para J1, J2, SW1 a SW3, U1, U2 y U6: la instalación de KiCad no los trae. Solo afecta la vista 3D.
 - Revisión de un ingeniero, con la lista de `revision.md`.

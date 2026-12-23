@@ -10,6 +10,7 @@
 | 4. Esquemático | Aprobada |
 | 5. Verificación | Terminada. Ver `docs/revision.md`. **La placa no es apta para fabricar** |
 | Prueba de barge-in | Guía y firmware listos. **Sin probar en una placa real** |
+| Simulación de barge-in | Hecha con audio sintético: la opción A es posible pero justa. Ver `pruebas/simulacion-barge-in/README.md`. **No reemplaza la prueba física** |
 | Criterios de layout | Escritos en `docs/criterios-layout.md`. **Layout sin empezar**: espera la prueba de barge-in |
 
 ## Dónde está cada cosa
@@ -20,7 +21,7 @@
 | `docs/` | Decisiones y fuentes, revisión del esquemático, criterios de layout |
 | `datos/` | BOM, pinout y netlist esperado |
 | `verificacion/` | Scripts que comparan esos datos entre sí y con KiCad |
-| `pruebas/` | Prueba de barge-in en protoboard |
+| `pruebas/` | Prueba de barge-in en protoboard y su simulación en QEMU |
 | `salidas/` | PDF del esquemático y reporte ERC. El Gerber irá aquí: **todavía no existe**, sale del layout |
 
 ## Esquemático actual

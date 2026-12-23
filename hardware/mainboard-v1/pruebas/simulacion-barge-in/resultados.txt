@@ -1,0 +1,19 @@
+silencio        THD  0.0 % | mic  -54.9 salida  -55.0 dBFS | 22/22 en <500 ms, 22/22 en total     | falsas  0 | VAD activo  47 %
+sin_aec         THD  0.0 % | mic  -30.2 salida  -30.2 dBFS | robot solo, 1 en el arranque         | falsas  0 | VAD activo 100 %
+eco60           THD  0.0 % | mic  -30.2 salida  -57.3 dBFS | 20/23 en <500 ms, 22/23 en total     | falsas  0 | VAD activo  59 %
+eco60_s3        THD  0.0 % | mic  -30.2 salida  -60.0 dBFS | 16/22 en <500 ms, 18/22 en total     | falsas  0 | VAD activo  46 %
+eco60_solo      THD  0.0 % | mic  -30.2 salida  -98.8 dBFS | robot solo, 1 en el arranque         | falsas  0 | VAD activo   0 %
+eco60_solo2     THD  0.0 % | mic  -30.4 salida  -98.2 dBFS | robot solo, 1 en el arranque         | falsas  0 | VAD activo   0 %
+eco70           THD  0.0 % | mic  -20.2 salida  -61.3 dBFS | 15/23 en <500 ms, 18/23 en total     | falsas  0 | VAD activo  50 %
+lejos           THD  0.0 % | mic  -37.8 salida  -63.1 dBFS | 16/23 en <500 ms, 17/23 en total     | falsas  0 | VAD activo  30 %
+thd1            THD  1.0 % | mic  -30.2 salida  -57.3 dBFS | 21/23 en <500 ms, 23/23 en total     | falsas  0 | VAD activo  52 %
+thd1_solo       THD  1.0 % | mic  -30.4 salida  -88.4 dBFS | robot solo, 1 en el arranque         | falsas  0 | VAD activo   0 %
+thd5            THD  4.7 % | mic  -30.1 salida  -56.3 dBFS | 21/23 en <500 ms, 22/23 en total     | falsas  0 | VAD activo  46 %
+thd5_solo       THD  4.7 % | mic  -30.3 salida  -63.2 dBFS | robot solo, 1 en el arranque         | falsas  1 | VAD activo   1 %
+thd8            THD  8.3 % | mic  -29.7 salida  -53.4 dBFS | 13/23 en <500 ms, 18/23 en total     | falsas  2 | VAD activo  65 %
+thd8_solo       THD  8.3 % | mic  -29.9 salida  -55.6 dBFS | robot solo, 1 en el arranque         | falsas 12 | VAD activo  33 %
+thd14           THD 14.4 % | mic  -28.9 salida  -47.4 dBFS |  3/23 en <500 ms,  3/23 en total     | falsas  3 | VAD activo  94 %
+thd14_solo      THD 14.4 % | mic  -29.0 salida  -47.8 dBFS | robot solo, 1 en el arranque         | falsas  7 | VAD activo  87 %
+ref_justa       THD  0.0 % | mic  -30.2 salida  -56.1 dBFS | 21/23 en <500 ms, 21/23 en total     | falsas  0 | VAD activo  63 %
+ref_tarde_2ms   THD  0.0 % | mic  -30.2 salida  -50.7 dBFS |  1/23 en <500 ms,  1/23 en total     | falsas  2 | VAD activo  84 %
+ref_tarde_10ms  THD  0.0 % | mic  -30.2 salida  -48.7 dBFS |  0/23 en <500 ms,  0/23 en total     | falsas  0 | VAD activo 100 %

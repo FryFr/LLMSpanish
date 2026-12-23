@@ -199,7 +199,7 @@ Archivos: `pinout.csv`, `netlist-esperado.csv` y `bom.csv`. `python3 verificar_f
 
 ### Resultado
 
-- 90 referencias, 297 pines y 59 redes, sin errores de coherencia.
+- 96 referencias, 309 pines y 65 redes, sin errores de coherencia.
 - 26 GPIO usados: 21 de funciones, 2 de USB, 2 de UART0 y el de BOOT. **Quedan libres 1, 2, 41 y 42.**
 - Ningún GPIO repetido ni en conflicto con USB, PSRAM, flash o arranque.
 

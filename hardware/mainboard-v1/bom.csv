@@ -29,7 +29,7 @@ R11 R12,2,22R,0603WAF220JT5E,0603,C23345,7356354,2026-12-23,Device:R,Resistor_SM
 R17,1,499R,0603WAF4990T5E,0603,C23065,334646,2026-12-23,Device:R,Resistor_SMD:R_0603_1608Metric,D3 UART,
 R18,1,2k,0603WAF2001T5E,0603,C22975,7933186,2026-12-23,Device:R,Resistor_SMD:R_0603_1608Metric,D4 SD_MODE and Shutdown: ~2 k en serie,
 R19,1,0R,0603WAF0000T5E,0603,C21189,19219372,2026-12-23,Device:R,Resistor_SMD:R_0603_1608Metric,D4 tabla de ganancia: GAIN a VDD = 6 dB. Sin montar = 9 dB,
-R20,1,33R,0603WAF330JT5E,0603,C23140,3934568,2026-12-23,Device:R,Resistor_SMD:R_0603_1608Metric,D3 SPI pide resistencia en serie; el valor es criterio de diseno,
+R20 R28 R29 R30 R31 R32 R33,7,33R,0603WAF330JT5E,0603,C23140,3934568,2026-12-23,Device:R,Resistor_SMD:R_0603_1608Metric,"R20: D3 SPI pide resistencia en serie; el valor es criterio de diseno. R28 a R33: D26 sec. 7.2.2",
 SW1 SW2 SW3,3,Pulsador,TS-1187A-B-A-B,SMD 5.1x5.1,C318884,620684,2026-12-23,Switch:SW_Push,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,Catalogo JLCPCB,
 TP1,1,5V_IN,,"Pad 1,5 mm",,,,Connector:TestPoint,TestPoint:TestPoint_Pad_D1.5mm,No se monta,
 TP2,1,5V_PROT,,"Pad 1,5 mm",,,,Connector:TestPoint,TestPoint:TestPoint_Pad_D1.5mm,No se monta,

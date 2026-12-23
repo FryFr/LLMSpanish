@@ -126,8 +126,7 @@ Los footprints de U1 y U2 traen vías térmicas de 0,2 / 0,5 mm. Su anillo es de
 
 - C21 pegado a VCC de U7. GND alrededor. Sin esquinas de 90° en señales [D26, 7.1 y 7.2].
 - R20 pegada al módulo, que es donde nace SCK (criterio propio).
-
-**Para revisar en el esquemático:** el ejemplo de TI pone resistencias de 33 Ω junto a las salidas del 74AHCT541 [D26, 7.2.2]. Nuestro diseño no las tiene, y los cables de servo son largos. Agregarlas costaría seis resistencias. No se ha cambiado nada.
+- R28 a R33 (33 Ω) pegadas a las salidas de U7, no a los conectores [D26, 7.2.2].
 
 ## 5. Calor
 

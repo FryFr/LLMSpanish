@@ -9,7 +9,7 @@ Fecha: 2026-12-23. KiCad 10.0.9. Las citas `[Dn]` remiten a las fuentes de `deci
 | Comprobación | Resultado |
 |---|---|
 | ERC de KiCad, con advertencias | 0 errores, 1 advertencia explicada (`salidas/erc.rpt`) |
-| Netlist de KiCad contra `netlist-esperado.csv` | 90 componentes, 297 pines, 59 redes, **0 diferencias** |
+| Netlist de KiCad contra `netlist-esperado.csv` | 96 componentes, 309 pines, 65 redes, **0 diferencias** |
 | Valores y footprints contra `bom.csv` | 0 diferencias |
 | Pines del símbolo contra pads del footprint | Los 22 footprints coinciden, sin pines ni pads sobrantes |
 | Los 9 problemas del borrador anterior | Ninguno está presente |
@@ -37,11 +37,13 @@ Comprobados en el netlist exportado por KiCad, no en el CSV.
 | 8 | PCA9685 contra servos I2C | Sin PCA9685. Seis PWM directos con buffer. **No sirve para los servos I2C de ElectronBot** | Resuelto; difiere de `docs/hardware.md` |
 | 9 | Servos alimentados desde USB-C | VBUS solo llega a C11, D5, U4 y TP5. 5V_SERVO sale solo de U2 | Resuelto |
 
-## Cambio aplicado tras la revisión
+## Cambios aplicados tras la revisión
 
 **C9 pasó de 10 µF a 4,7 µF** (CL21A475KAQNNNE, C1779). Con solo el USB conectado, VBUS carga C11 (1 µF) y, a través de D5, C9. Antes sumaban 11 µF y ahora 5,7 µF. El límite habitual de USB 2.0 es de 10 µF (**NO VERIFICADO** en la norma). El LDL1117 necesita al menos 1 µF en la entrada [D23, sec. 6.2].
 
 Los capacitores de la salida del LDO (C10, C12 y otros) se cargan a través del regulador. Falta medir la corriente de arranque desde USB.
+
+**Se agregaron R28 a R33, de 33 Ω** (0603WAF330JT5E, C23140), en serie entre U7 y los conectores de servo J7 a J12. Reducen los rebotes de la señal en cables largos. TI las muestra en su ejemplo de layout, junto a las salidas [D26, 7.2.2]. El valor es el de ese ejemplo: falta medir la señal con el servo y el cable reales. Si no hacen falta, se montan de 0 Ω.
 
 ## NO VERIFICADO
 

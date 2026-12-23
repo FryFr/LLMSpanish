@@ -1,0 +1,37 @@
+gpio,pin_modulo,senal,componente,pin_componente,direccion,restricciones,fuente
+0,27,GPIO0_BOOT,SW2 / R14,1 / 2,Entrada,"Arranque: alto = flash, bajo = descarga. Pull-up externo y sin capacitor",D1 tabla 4-1; D3 Strapping Pins
+1,39,NC,,,Libre,Reserva. Activar pull interno por firmware,D3 GPIO
+2,38,NC,,,Libre,Reserva. Activar pull interno por firmware,D3 GPIO
+3,15,NC,,,Sin uso,Arranque (fuente JTAG). Se ignora con los eFuse de fabrica,D1 tablas 4-1 y 4-5
+4,4,I2S_BCLK,U6 y J5,16 y 3,Salida,Compartido por amplificador y microfono (full-duplex),D4 Pin Description; D6 Pin Configurations; D17
+5,5,I2S_WS,U6 y J5,14 y 4,Salida,Compartido por amplificador y microfono (full-duplex),D4 Pin Description; D6 Pin Configurations; D17
+6,6,I2S_MIC_SD,J5,5,Entrada,Pull-down de 100 k,D6 Pin Configurations
+7,7,I2S_SPK_DIN,U6,1,Salida,"Va a DIN, no a SD_MODE",D4 Pin Description
+8,12,BTN_USER,SW3,1,Entrada,Pull-up externo y 100 nF en paralelo con el boton,D1 tabla 3-1
+9,17,LCD_DC,J6,6,Salida,,D18; D25
+10,18,LCD_CS,J6,5,Salida,FSPICS0 por IO_MUX,D1 tabla 3-1; D25
+11,19,LCD_MOSI,J6,3,Salida,FSPID por IO_MUX,D1 tabla 3-1; D25
+12,20,LCD_SCK_MCU,R20 / J6,1 / 4,Salida,"FSPICLK por IO_MUX, 33 ohm en serie",D1 tabla 3-1; D3 SPI; D25
+13,21,LCD_BL,J6,8,Salida,PWM de retroiluminacion,D25
+14,22,LCD_RST,J6,7,Salida,,D25
+15,8,AMP_SD_CTRL,R18 / U6,1 / 4,Salida,"Alto = canal izquierdo, bajo = apagado. Mantener en bajo si no hay 5V_SYS",D4 tabla 5; SD_MODE and Shutdown
+16,9,SERVO_EN,U2,2,Salida,"Pull-down: servos apagados al arrancar. Pulso bajo de 60 us al encender, inofensivo",D7 sec. 7.5; D2 tabla 2-2
+17,10,LED_STATUS,R16 / LED2,1 / A,Salida,"Corriente por defecto de 10 mA; el LED usa ~1,3 mA",D2 notas de la tabla de pines
+18,11,SERVO_FLT,U2,6,Entrada,"Drenador abierto, activo en bajo. Pulso alto de 60 us al encender, inofensivo",D7 sec. 6; D2 tabla 2-2
+19,13,USB_DN,R12 / J2,2 / A7 B7,USB,Reservado: USB D-,D1 tabla 3-1; D3 USB
+20,14,USB_DP,R11 / J2,2 / A6 B6,USB,Reservado: USB D+,D1 tabla 3-1; D3 USB
+21,23,SERVO1_PWM,U7,2,Salida,,D26
+35,28,NC,,,PROHIBIDO,Conectado a la PSRAM octal,D1 tabla 3-1 nota b
+36,29,NC,,,PROHIBIDO,Conectado a la PSRAM octal,D1 tabla 3-1 nota b
+37,30,NC,,,PROHIBIDO,Conectado a la PSRAM octal,D1 tabla 3-1 nota b
+38,31,SERVO4_PWM,U7,5,Salida,,D26
+39,32,SERVO5_PWM,U7,6,Salida,MTCK: impide usar JTAG por pines. Se depura por USB,D1 tablas 3-1 y 4-5; D26
+40,33,SERVO6_PWM,U7,7,Salida,MTDO: impide usar JTAG por pines. Se depura por USB,D1 tablas 3-1 y 4-5; D26
+41,34,NC,,,Libre,Reserva. Activar pull interno por firmware,D3 GPIO
+42,35,NC,,,Libre,Reserva. Activar pull interno por firmware,D3 GPIO
+43,37,UART0_TX,R17 / J3,1 / 2,Salida,"Reservado: consola UART0, 499 ohm en serie",D1 tabla 3-1; D3 UART
+44,36,UART0_RX,J3,3,Entrada,Reservado: consola UART0,D1 tabla 3-1; D3 UART
+45,26,NC,,,Sin uso,Arranque (tension VDD_SPI). No conectar,D1 tabla 4-1
+46,16,NC,,,Sin uso,"Arranque (modo de boot). Pull-down interno, no conectar",D1 tabla 4-1
+47,24,SERVO2_PWM,U7,3,Salida,"3,3 V en N16R8 (1,8 V solo en R16V)",D1 tabla 3-1 nota c; D26
+48,25,SERVO3_PWM,U7,4,Salida,"3,3 V en N16R8 (1,8 V solo en R16V)",D1 tabla 3-1 nota c; D26

@@ -1,0 +1,41 @@
+# Estado del trabajo: mainboard v1
+
+Última actualización: 2026-12-23. Rama: `hardware/pcb-v1`, sin commits de hardware y sin push.
+
+| Fase | Estado |
+|---|---|
+| 1. Decisiones | Aprobada |
+| 2. Especificación | Aprobada |
+| 3. Herramientas | Aprobada |
+| 4. Esquemático | Aprobada |
+| 5. Verificación | Terminada, pendiente de aprobación. Ver `revision.md`. **No apta para fabricar** |
+
+## Herramientas
+
+- KiCad 10.0.9 en `/Applications/KiCad`, con `kicad-cli` en `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
+- KiCAD-MCP-Server v2.10.0 en `~/tools/KiCAD-MCP-Server`, con dependencias en `node_modules/` y `venv/`.
+- Registrado en Claude Code como `kicad`, con alcance de usuario. Para quitarlo: `claude mcp remove --scope user kicad`.
+- No se usó `--apply` ni se modificó Claude Desktop.
+
+## Cómo retomar
+
+1. Leer `decisiones.md` (sección "Fase 2"), `pinout.csv`, `netlist-esperado.csv` y `bom.csv`.
+2. Ejecutar `python3 hardware/mainboard-v1/verificar_fase2.py`. Debe terminar sin errores.
+3. Comprobar con `claude mcp list` que `kicad` esté conectado.
+4. Exportar el netlist y compararlo: `kicad-cli sch export netlist --format kicadxml -o net.xml mainboard-v1.kicad_sch` y `python3 comparar_netlist.py net.xml`. Debe dar 0 diferencias.
+5. Leer `revision.md`: NO VERIFICADO, riesgos y lista para el ingeniero revisor.
+
+## Reglas vigentes
+
+- Trabajar solo dentro de `hardware/mainboard-v1/`. No tocar `src/`, `tests/` ni `docs/protocol.md`.
+- Pedir permiso antes de instalar o hacer commit. No hacer push: el repositorio es público.
+- No inventar símbolos, footprints ni códigos LCSC. No silenciar avisos de ERC.
+- Detenerse al final de cada fase.
+- Si el servidor MCP falla dos veces, detenerse y explicar la causa.
+
+## Pendientes conocidos
+
+- Revisar a mano el símbolo local del TPS259531 contra su datasheet.
+- `mainboard-v1.kicad_prl` es un archivo local de KiCad: no incluirlo en un commit.
+- Comparar el footprint de la bornera J1 con el plano del KF301.
+- Probar el barge-in en protoboard antes de fabricar.

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "michibot")(type "KiCad")(uri "${KIPRJMOD}/michibot.kicad_sym")(options "")(descr ""))
+)

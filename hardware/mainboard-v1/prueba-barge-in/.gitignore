@@ -1,0 +1,7 @@
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+main/voz.raw
+resultados/
+__pycache__/

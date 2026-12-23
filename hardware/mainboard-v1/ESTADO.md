@@ -9,17 +9,23 @@
 | 3. Herramientas | Aprobada |
 | 4. Esquemático | Aprobada |
 | 5. Verificación | Terminada. Ver `revision.md`. **La placa no es apta para fabricar** |
+| Prueba de barge-in | Guía y firmware listos. **Sin probar en una placa real** |
 
 ## Herramientas
 
 - KiCad 10.0.9 en `/Applications/KiCad`, con `kicad-cli` en `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
 - KiCAD-MCP-Server v2.10.0 en `~/tools/KiCAD-MCP-Server`, con dependencias en `node_modules/` y `venv/`.
 - Registrado en Claude Code como `kicad`, con alcance de usuario. Para quitarlo: `claude mcp remove --scope user kicad`.
+- ESP-IDF v5.5.7 en `~/tools/esp-idf`, con sus herramientas en `~/.espressif`. Activar con `. ~/tools/esp-idf/export.sh`.
 - No se usó `--apply` ni se modificó Claude Desktop.
 
 ## Siguiente paso
 
-Prueba de barge-in en protoboard, con el criterio de `decisiones.md`, sección 4. No empezar el layout antes de superarla.
+Conseguir las piezas, armar la protoboard y correr las 8 pruebas de `prueba-barge-in.md`. El criterio está en `decisiones.md`, sección 4. **No empezar el layout antes de superarla**: si falla, cambia el bloque de audio.
+
+- El firmware (`prueba-barge-in/`) compila con ESP-SR 3.0.0.
+- `prueba.py` se verificó solo contra una placa simulada, que no forma parte del repositorio.
+- Hace falta una DevKitC-1 con PSRAM octal (N8R8 o N16R8) y el parlante definitivo en su caja.
 
 ## Cómo retomar
 
@@ -44,4 +50,5 @@ Prueba de barge-in en protoboard, con el criterio de `decisiones.md`, sección 4
 - Comparar el footprint de la bornera J1 con el plano del KF301.
 - Elegir los servos, medir su corriente de bloqueo y confirmar el orden de pines.
 - Medir la corriente de arranque con solo USB conectado.
+- Conseguir modelos 3D para J1, J2, SW1 a SW3, U1, U2 y U6: la instalación de KiCad no los trae. Solo afecta la vista 3D.
 - Revisión de un ingeniero, con la lista de `revision.md`.

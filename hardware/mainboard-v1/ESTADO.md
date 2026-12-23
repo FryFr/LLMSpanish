@@ -1,6 +1,6 @@
 # Estado del trabajo: mainboard v1
 
-Última actualización: 2026-12-23. Rama: `hardware/pcb-v1`, sin commits de hardware y sin push.
+Última actualización: 2026-12-23. Rama: `hardware/pcb-v1`, con commits locales y sin push.
 
 | Fase | Estado |
 |---|---|
@@ -8,7 +8,7 @@
 | 2. Especificación | Aprobada |
 | 3. Herramientas | Aprobada |
 | 4. Esquemático | Aprobada |
-| 5. Verificación | Terminada, pendiente de aprobación. Ver `revision.md`. **No apta para fabricar** |
+| 5. Verificación | Terminada. Ver `revision.md`. **La placa no es apta para fabricar** |
 
 ## Herramientas
 
@@ -16,6 +16,10 @@
 - KiCAD-MCP-Server v2.10.0 en `~/tools/KiCAD-MCP-Server`, con dependencias en `node_modules/` y `venv/`.
 - Registrado en Claude Code como `kicad`, con alcance de usuario. Para quitarlo: `claude mcp remove --scope user kicad`.
 - No se usó `--apply` ni se modificó Claude Desktop.
+
+## Siguiente paso
+
+Prueba de barge-in en protoboard, con el criterio de `decisiones.md`, sección 4. No empezar el layout antes de superarla.
 
 ## Cómo retomar
 
@@ -38,4 +42,6 @@
 - Revisar a mano el símbolo local del TPS259531 contra su datasheet.
 - `mainboard-v1.kicad_prl` es un archivo local de KiCad: no incluirlo en un commit.
 - Comparar el footprint de la bornera J1 con el plano del KF301.
-- Probar el barge-in en protoboard antes de fabricar.
+- Elegir los servos, medir su corriente de bloqueo y confirmar el orden de pines.
+- Medir la corriente de arranque con solo USB conectado.
+- Revisión de un ingeniero, con la lista de `revision.md`.

@@ -1,6 +1,6 @@
 """Comprueba la coherencia de pinout.csv, netlist-esperado.csv y bom.csv.
 
-Uso: python3 hardware/mainboard-v1/verificar_fase2.py
+Uso: python3 hardware/mainboard-v1/verificacion/verificar_fase2.py
 Termina con codigo 1 si encuentra algun error. Solo usa la biblioteca estandar.
 """
 
@@ -9,7 +9,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent.parent / "datos"
 
 # ESP32-S3-WROOM-1 Datasheet v1.8, tabla 3-1: pin del modulo -> GPIO.
 PIN_A_GPIO = {

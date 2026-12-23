@@ -2,7 +2,7 @@
 
 **Pregunta que responde:** ¿el robot detecta tu voz mientras habla, usando como referencia de eco una copia digital de lo que envía al amplificador?
 
-Si la respuesta es no, el bloque de audio de la placa cambia (opción B de `decisiones.md`, sección 4). Por eso va antes del layout. Las citas `[Dn]` remiten a esa misma tabla de fuentes.
+Si la respuesta es no, el bloque de audio de la placa cambia (opción B de `../docs/decisiones.md`, sección 4). Por eso va antes del layout. Las citas `[Dn]` remiten a esa misma tabla de fuentes.
 
 Estado: **guía y firmware listos; nada se ha probado en una placa real.** El firmware compila y `prueba.py` se verificó contra una placa simulada.
 
@@ -21,7 +21,7 @@ Estado: **guía y firmware listos; nada se ha probado en una placa real.** El fi
 
 ## Conexiones
 
-Son los mismos GPIO de `pinout.csv`, para que el firmware sirva después en la placa.
+Son los mismos GPIO de `../datos/pinout.csv`, para que el firmware sirva después en la placa.
 
 | DevKitC-1 | INMP441 | MAX98357A |
 |---|---|---|
@@ -61,13 +61,15 @@ Imita la geometría del robot, porque es lo que decide el resultado:
 Está en `prueba-barge-in/`. Necesita ESP-IDF 5.5. Conecta el cable al puerto **USB nativo** de la DevKitC-1 (rotulado `USB`, no `UART`).
 
 ```bash
-cd hardware/mainboard-v1/prueba-barge-in
+cd hardware/mainboard-v1/pruebas/prueba-barge-in
 . ~/tools/esp-idf/export.sh
 ./generar_voz.sh                  # o ./generar_voz.sh tu_voz.wav
 idf.py build
 eza /dev/cu.usbmodem*             # para ver el puerto
 idf.py -p /dev/cu.usbmodemXXXX flash
 ```
+
+Si `idf.py` dice que `build` pertenece a otra carpeta, ejecuta `idf.py fullclean` una vez.
 
 Si no encuentra la placa: mantén BOOT, pulsa RESET, suelta BOOT y repite. Cierra `idf.py monitor` antes de usar `prueba.py`: el puerto admite un solo programa.
 
@@ -120,7 +122,7 @@ Dos detalles de cómo cuenta el script:
 
 En la prueba 8, usa frases cortas y variadas ("para", "espera", "oye Michi", "no, otra cosa"), en momentos distintos. El script te las va mostrando. Si puedes, repite 7 y 8 con otra persona y a +6 dB.
 
-Los límites numéricos son **criterio propio**, no de Espressif. `decisiones.md` solo pide que detecte la voz a volumen normal y a 1 m. Ajústalos **antes** de probar, no después de ver los resultados.
+Los límites numéricos son **criterio propio**, no de Espressif. `../docs/decisiones.md` solo pide que detecte la voz a volumen normal y a 1 m. Ajústalos **antes** de probar, no después de ver los resultados.
 
 ## Decisión
 

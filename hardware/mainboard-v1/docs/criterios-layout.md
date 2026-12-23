@@ -166,7 +166,7 @@ Cada etapa termina con una pausa y tu visto bueno.
 | 4 | USB, audio y demás señales | Una imagen por capa | Revisión contra la sección 4 |
 | 5 | DRC y lista para el ingeniero | Reporte completo | ¿Pasa a revisión humana? |
 
-Las imágenes quedarán en `salidas/`. También puedes abrir la placa en KiCad: Alt+3 muestra la vista 3D, y Archivo > Revertir recarga los cambios.
+Las imágenes quedarán en `../salidas/`. También puedes abrir la placa en KiCad: Alt+3 muestra la vista 3D, y Archivo > Revertir recarga los cambios.
 
 **Mover un conector es fácil en las etapas 1 y 2, y costoso después de la 3.**
 

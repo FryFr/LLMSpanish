@@ -8,12 +8,12 @@ Fecha: 2026-12-23. KiCad 10.0.9. Las citas `[Dn]` remiten a las fuentes de `deci
 
 | Comprobación | Resultado |
 |---|---|
-| ERC de KiCad, con advertencias | 0 errores, 1 advertencia explicada (`salidas/erc.rpt`) |
-| Netlist de KiCad contra `netlist-esperado.csv` | 96 componentes, 309 pines, 65 redes, **0 diferencias** |
-| Valores y footprints contra `bom.csv` | 0 diferencias |
+| ERC de KiCad, con advertencias | 0 errores, 1 advertencia explicada (`../salidas/erc.rpt`) |
+| Netlist de KiCad contra `../datos/netlist-esperado.csv` | 96 componentes, 309 pines, 65 redes, **0 diferencias** |
+| Valores y footprints contra `../datos/bom.csv` | 0 diferencias |
 | Pines del símbolo contra pads del footprint | Los 22 footprints coinciden, sin pines ni pads sobrantes |
 | Los 9 problemas del borrador anterior | Ninguno está presente |
-| PDF | `salidas/mainboard-v1.pdf`, una hoja A2 |
+| PDF | `../salidas/mainboard-v1.pdf`, una hoja A2 |
 
 **Límite de estas pruebas:** demuestran que el dibujo coincide con la especificación. No demuestran que la especificación sea correcta. El circuito no se ha simulado ni montado.
 
@@ -34,7 +34,7 @@ Comprobados en el netlist exportado por KiCad, no en el CSV.
 | 5 | 5,1 kΩ en CC1 y en CC2 | A5 a R9 y B5 a R10, cada una de 5,1 kΩ a GND. CC1 y CC2 no se unen | Resuelto |
 | 6 | El MP1584 no regula 5 V desde 5 V | No hay convertidor buck. 5 V llega directo por los eFuse, y 3,3 V sale de un LDO | Resuelto |
 | 7 | Capacitor antirrebote en paralelo | C14 (EN) y C15 (BTN_USER) van de la señal a GND, en paralelo con el pulsador. GPIO0 no lleva capacitor, como pide Espressif [D3] | Resuelto |
-| 8 | PCA9685 contra servos I2C | Sin PCA9685. Seis PWM directos con buffer. **No sirve para los servos I2C de ElectronBot** | Resuelto; difiere de `docs/hardware.md` |
+| 8 | PCA9685 contra servos I2C | Sin PCA9685. Seis PWM directos con buffer. **No sirve para los servos I2C de ElectronBot** | Resuelto; difiere de `../../../docs/hardware.md` |
 | 9 | Servos alimentados desde USB-C | VBUS solo llega a C11, D5, U4 y TP5. 5V_SERVO sale solo de U2 | Resuelto |
 
 ## Cambios aplicados tras la revisión
@@ -107,7 +107,7 @@ Desde `hardware/mainboard-v1/`:
 ```bash
 kicad-cli sch erc --severity-all -o salidas/erc.rpt mainboard-v1.kicad_sch
 kicad-cli sch export netlist --format kicadxml -o net.xml mainboard-v1.kicad_sch
-python3 comparar_netlist.py net.xml
+python3 verificacion/comparar_netlist.py net.xml
 ```
 
 Si el ERC muestra avisos de librerías no incluidas, abre KiCad una vez y acepta las librerías predeterminadas.

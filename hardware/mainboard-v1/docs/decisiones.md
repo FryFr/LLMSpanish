@@ -45,7 +45,7 @@ Los servos de ElectronBot **no son un producto que se compre hecho**. Son servos
 
 ### Recomendación
 
-- **Si los servos ElectronBot ya están modificados y funcionan: opción A.** Es lo que indica `docs/hardware.md` y conserva la lectura del ángulo.
+- **Si los servos ElectronBot ya están modificados y funcionan: opción A.** Es lo que indica `../../../docs/hardware.md` y conserva la lectura del ángulo.
 - **Si son servos RC comunes, o todavía no hay servos: opción C.** El PCA9685 resuelve una falta de pines que esta placa no tiene.
 
 **Decisión: opción C.** No hay servos disponibles y todo queda sujeto a disponibilidad.
@@ -88,7 +88,7 @@ USB-C VBUS ───────────────────────
 | 6 servos ElectronBot | NO VERIFICADO | 4,8 A teórico (6 × 0,8 A) | Límite absoluto del FM116B [D13]. El máximo continuo es 0,55 A cada uno: 3,3 A |
 | 6 servos RC comunes | NO VERIFICADO | NO VERIFICADO | Depende del modelo |
 
-Los **5 V / 3 A** de `docs/hardware.md` no cubren el peor caso teórico. Se propone limitar la rama de servos a unos 3 A y usar una **fuente de 5 V / 5 A**. El límite se ajustará al medir los servos reales.
+Los **5 V / 3 A** de `../../../docs/hardware.md` no cubren el peor caso teórico. Se propone limitar la rama de servos a unos 3 A y usar una **fuente de 5 V / 5 A**. El límite se ajustará al medir los servos reales.
 
 ### Componentes candidatos
 
@@ -195,7 +195,7 @@ El orden de pines cambia entre fabricantes de módulos. Se confirmará con el m�
 
 ## Fase 2: especificación
 
-Archivos: `pinout.csv`, `netlist-esperado.csv` y `bom.csv`. `python3 verificar_fase2.py` comprueba que sean coherentes entre sí. **No comprueba que el circuito sea correcto**: eso exige revisión humana.
+Archivos: `../datos/pinout.csv`, `../datos/netlist-esperado.csv` y `../datos/bom.csv`. `python3 ../verificacion/verificar_fase2.py` comprueba que sean coherentes entre sí. **No comprueba que el circuito sea correcto**: eso exige revisión humana.
 
 ### Resultado
 
@@ -244,7 +244,7 @@ Archivos: `pinout.csv`, `netlist-esperado.csv` y `bom.csv`. `python3 verificar_f
 
 ### NO VERIFICADO
 
-- **Símbolo del TPS259531:** no existe en KiCad 10. Se dibujó uno local (`michibot.kicad_sym`) a partir de [D7], sección 6. Requiere revisión humana pin por pin.
+- **Símbolo del TPS259531:** no existe en KiCad 10. Se dibujó uno local (`../michibot.kicad_sym`) a partir de [D7], sección 6. Requiere revisión humana pin por pin.
 - **Bornera J1:** se usa un footprint de otro fabricante con el mismo paso de 5 mm. Falta comparar los planos.
 - **Conector J2:** los pines siguen el estándar USB-C [D24]. No se pudo descargar el plano del fabricante; el footprint oficial de KiCad es específico para este modelo.
 - **Orden de los pines de servo** (señal, V+, GND): es el habitual, pero depende del modelo.
@@ -253,7 +253,7 @@ Archivos: `pinout.csv`, `netlist-esperado.csv` y `bom.csv`. `python3 verificar_f
 
 ## Fase 4: esquemático
 
-Archivo: `mainboard-v1.kicad_sch`, una hoja A2 con seis bloques. `comparar_netlist.py` compara el netlist de KiCad con `netlist-esperado.csv` y `bom.csv`.
+Archivo: `../mainboard-v1.kicad_sch`, una hoja A2 con seis bloques. `../verificacion/comparar_netlist.py` compara el netlist de KiCad con `../datos/netlist-esperado.csv` y `../datos/bom.csv`.
 
 ### Símbolos elegidos al dibujar
 
@@ -291,7 +291,7 @@ Para que el ERC no muestre avisos de "library not included", KiCad necesita su t
 | 5 | 5,1 kΩ en CC1 y en CC2 | **Confirmado** | [D24]: el dispositivo debe exponer Rd en CC1 y en CC2, con valor de 5,1 kΩ |
 | 6 | MP1584 no regula 5 V desde 5 V | **Confirmado por principio** | Un buck solo reduce tensión y siempre tiene caída. La cifra exacta está NO VERIFICADA: no se pudo descargar el datasheet |
 | 7 | Capacitor antirrebote en paralelo | **Confirmado por principio** | En serie bloquea la corriente continua y el pin no lee un nivel estable. Es teoría de circuitos, no un dato de datasheet |
-| 8 | PCA9685 contra servos I2C | **Confirmado** | Contradice `docs/hardware.md`. Ver sección 1 |
+| 8 | PCA9685 contra servos I2C | **Confirmado** | Contradice `../../../docs/hardware.md`. Ver sección 1 |
 | 9 | Servos desde USB-C | **Confirmado** | Pico teórico de 4,8 A [D13] contra 3 A de USB-C sin PD [D19] |
 
 El pinout anterior tenía además UART RX en GPIO20, que es USB D+, y SCK en GPIO3.

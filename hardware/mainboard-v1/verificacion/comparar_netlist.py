@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compara, pin por pin, el netlist exportado por KiCad con netlist-esperado.csv.
 
-Uso: python3 comparar_netlist.py netlist.xml [--parcial]
+Uso: python3 verificacion/comparar_netlist.py netlist.xml [--parcial]
 
 netlist.xml se obtiene con: kicad-cli sch export netlist --format kicadxml
 --parcial omite las referencias que aun no estan dibujadas (solo para trabajar por bloques).
@@ -13,7 +13,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-AQUI = Path(__file__).resolve().parent
+DATOS = Path(__file__).resolve().parent.parent / "datos"
 
 
 def leer_kicad(ruta):
@@ -31,9 +31,9 @@ def leer_kicad(ruta):
 def main():
     parcial = "--parcial" in sys.argv
     comps, real = leer_kicad(next(a for a in sys.argv[1:] if not a.startswith("--")))
-    with open(AQUI / "netlist-esperado.csv", newline="") as f:
+    with open(DATOS / "netlist-esperado.csv", newline="") as f:
         esperado = {(r["referencia"], r["pin"]): r["red"] for r in csv.DictReader(f)}
-    with open(AQUI / "bom.csv", newline="") as f:
+    with open(DATOS / "bom.csv", newline="") as f:
         bom = {ref: (r["valor"], r["footprint_kicad"])
                for r in csv.DictReader(f) for ref in r["referencia"].split()}
 
